@@ -92,7 +92,7 @@ class Noteskin {
 		return get(loadKey, keyCount, luminized);
 	}
 
-	public function new(data:Dynamic, ?root:String = "", ?alreadyLuminized:Bool = false, ?loadKey:String = "", ?loadKeyCount:Int = 0) {
+	public function new(data:Dynamic, ?root:String = "", ?alreadyLuminized:Bool = false, ?loadKey:String = "", ?loadKeyCount:Int = 0, ?noFallback:Bool = false) {
 		this.root = root + (root.length == 0 || root.charCodeAt(root.length - 1) == '/'.code ? '' :  '/');
 		this.alreadyLuminized = alreadyLuminized;
 		this.loadKey = loadKey;
@@ -114,6 +114,8 @@ class Noteskin {
 			spacing = 160 * scale;
 		if (fields.contains("fallback"))
 			fallback = findFallback(this, data.fallback);
+		if (noFallback && (root != "_fallbackNoteskin" && loadKey != "_fallbackNoteskin") && fallback == null)
+			fallback = get("_fallbackNoteskin");
 
 		// load the sections after properties
 		append(data);
