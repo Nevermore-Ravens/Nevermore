@@ -59,7 +59,7 @@ class Strumline extends FlxTypedSpriteGroup<Receptor> {
 	*/
 	public var skin(default, set):Noteskin;
 	function set_skin(v:Noteskin):Noteskin {
-		skin = v;
+		skin = v ?? Noteskin.get("_fallbackNoteskin", keyCount);
 		regen();
 		return v;
 	}

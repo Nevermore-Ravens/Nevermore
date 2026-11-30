@@ -1,9 +1,9 @@
 <!-- Manual Spritesheet -Srt -->
 <TextureAtlas>
-	<SubTexture name="black0000" x="0" y="0" width="64" height="64"/>
-	<SubTexture name="white0000" x="64" y="0" width="64" height="64"/>
-	<SubTexture name="gray0000" x="128" y="0" width="64" height="64"/>
+	<SubTexture name="black0000" x="1" y="1" width="64" height="64"/>
+	<SubTexture name="white0000" x="67" y="1" width="64" height="64"/>
+	<SubTexture name="gray0000" x="133" y="1" width="64" height="64"/>
 
-	<SubTexture name="hold0000" x="192" y="0" width="64" height="32"/>
-	<SubTexture name="tail0000" x="192" y="32" width="64" height="32"/>
+	<SubTexture name="hold0000" x="199" y="1" width="64" height="32"/>
+	<SubTexture name="tail0000" x="199" y="33" width="64" height="32"/>
 </TextureAtlas>
