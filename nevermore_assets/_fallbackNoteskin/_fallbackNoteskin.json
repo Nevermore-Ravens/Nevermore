@@ -20,7 +20,7 @@
 			},
 			{
 				"name": "glow",
-				"prefixes": ["white"]
+				"prefixes": ["light gray"]
 			}
 		]
 	},
@@ -31,7 +31,7 @@
 		"angles": [0, -90, 90, 180],
 		"animations": [{
 			"name": "standard",
-			"prefixes": ["gray"]
+			"prefixes": ["normal gray"]
 		}]
 	},
 
