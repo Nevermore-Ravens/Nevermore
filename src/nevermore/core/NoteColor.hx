@@ -19,18 +19,18 @@ enum abstract ColorType(String) from String to String {
 Contains customization for colouring of notes, by either lanes or snap/quantization.
 */
 class NoteColor {
-	public static final RED:Color = 0xFFFF2B32;
-	public static final BLUE:Color = 0xFF0861FF;
-	public static final PURPLE:Color = 0xFFC228FF;
-	public static final YELLOW:Color = 0xFFFFE900;
-	public static final MAGENTA:Color = 0xFFFF00CB;
-	public static final PINK:Color = 0xFFFF91FF;
-	public static final ORANGE:Color = 0xFFFF831E;
-	public static final TEAL:Color = 0xFF00EDFF;
-	public static final GREEN:Color = 0xFF3FFF3F;
-	public static final GREEN_CYAN:Color = 0xFF2AFEB7;
+	public static final RED:Color = 0xFFFF0000;
+	public static final BLUE:Color = 0xFF003FFF;
+	public static final PURPLE:Color = 0xFFAA00FF;
+	public static final YELLOW:Color = 0xFFFFFF00;
+	public static final MAGENTA:Color = 0xFFFF00C8;
+	public static final PINK:Color = 0xFFFF7FFF;
+	public static final ORANGE:Color = 0xFFFF6A00;
+	public static final TEAL:Color = 0xFF00FFFF;
+	public static final GREEN:Color = 0xFF00FF00;
+	public static final GREEN_CYAN:Color = 0xFF3FFFBF;
 	public static final WHITE:Color = 0xFFFFFFFF;
-	public static final GRAY:Color = 0xFF878787;
+	public static final GRAY:Color = 0xFF7F7F7F;
 
 	/**
 	A list of quantization types that are able to be used.
