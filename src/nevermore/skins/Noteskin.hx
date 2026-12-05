@@ -7,6 +7,8 @@ import flixel.graphics.frames.FlxFramesCollection;
 import haxe.io.Path;
 
 class Noteskin {
+	public static var fallbackKey:String = "_fallbackNoteskin/arrow";
+
 	public static var cache:NoteskinCache = new NoteskinCache();
 	public static final colors:Array<String> = ['purple', 'blue', 'green', 'red'];
 
@@ -114,8 +116,8 @@ class Noteskin {
 			spacing = 160 * scale;
 		if (fields.contains("fallback"))
 			fallback = findFallback(this, data.fallback);
-		if (noFallback && (root != "_fallbackNoteskin" && loadKey != "_fallbackNoteskin") && fallback == null)
-			fallback = get("_fallbackNoteskin");
+		if (noFallback && (root != fallbackKey && loadKey != fallbackKey) && fallback == null)
+			fallback = get(fallbackKey);
 
 		// load the sections after properties
 		append(data);

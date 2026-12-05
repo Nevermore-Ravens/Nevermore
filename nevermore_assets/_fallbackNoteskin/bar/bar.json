@@ -1,14 +1,11 @@
 {
 	"scale": 1.60,
 	"spacing": 104,
-	"antialiasing": false,
+	"antialiasing": true,
 
 	"receptor": {
-		"notice": "For 4K, but with skin-name for fallbacking.",
-
 		"style": "sparrow",
 		"spritesheet": "sheet",
-		"angles": [0, -90, 90, 180],
 		"animations": [
 			{
 				"name": "standard",
@@ -28,7 +25,6 @@
 	"note": {
 		"style": "sparrow",
 		"spritesheet": "sheet",
-		"angles": [0, -90, 90, 180],
 		"animations": [{
 			"name": "standard",
 			"prefixes": ["normal gray"]

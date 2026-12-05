@@ -106,6 +106,11 @@ class NevermoreInitialization {
 	The root asset folder to use for this instance of Nevermore.
 	*/
 	var assets:String = 'assets';
+
+	/**
+	Which style/shape the fallback noteskin should take.
+	*/
+	var noteFallbackStyle:String = 'arrow';
 }
 
 class Nevermore {
@@ -188,7 +193,9 @@ class Nevermore {
 		NoteBehavior.register('Roll', RollBehavior);
 		Sys.println('Registered note behaviors: ${NoteBehavior._list}');
 
+		Noteskin.fallbackKey = "_fallbackNoteskin/" + config.noteFallbackStyle;
 		NoteskinSection.register('grid', GridSection);
+		Sys.println('Using ${config.noteFallbackStyle}s for the noteskin fallback.');
 
 		#if !NEVERMORE_NO_MODCHARTS 
 		ModchartManager.setupRedirects();

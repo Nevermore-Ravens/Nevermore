@@ -87,8 +87,7 @@ abstract class NoteskinSection<T> {
 		to.antialiasing = antialiasing;
 		to.scale.set(scale, scale);
 
-		if (angles != null)
-			to.angle = angles[lane % angles.length];
+		to.angle = angles == null ? 0 : angles[lane % angles.length];
 	}
 
 	function loadAnimsFromData(data:Array<Dynamic>):Array<NoteskinAnim<T>> {
