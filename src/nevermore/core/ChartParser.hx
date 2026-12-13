@@ -13,19 +13,19 @@ If you have Moonchart labeled as a library on your project, it will automaticall
 use an implementation of the library for you.  
 If you don't have Moonchart labeled, you'll have to write your own parser by extending this class.
 */
-class BaseParser {
+class ChartParser {
 	public function new() {}
 
 	/**
 	Parses a chart file from a given path.
-	@param path The path to the chart file. (ex. `assets/songs/Game Time/file.sm`)
+	@param path The path to the chart file. (ex. `songs/Game Time/file.sm`)
 	@param diff The difficulty for this chart file.
 	Is only applicable for files such as `.sm`, `.ssc`, and `.chart`.
 
 	@return The data of the chart (and according difficulty) in a readable, universal format.
 	*/
 	public function load(path:String, ?diff:String):Chart {
-		var result:Chart = Song.dummyData();
+		var result:Chart = Chart.dummyData();
 
 		var singleDiff:Bool = diff.length == 0;
 
@@ -35,6 +35,7 @@ class BaseParser {
 		var meta:BasicMetaData = format.getChartMeta();
 
 		result.title = meta.title;
+		result.music = meta.extraData[AUDIO_FILE];
 		result.offset = meta.offset;
 		result.speed = meta.scrollSpeeds[singleDiff ? format.diffs[0] : diff];
 		result.keyCount = meta.extraData[LANES_LENGTH]; // i have to do LANES_LENGTH if i want to compile, tho ill keep looking. - srt
@@ -72,13 +73,10 @@ class BaseParser {
 	/**
 	Whether or not a chart file exists.
 	@param path The path to the chart file.
-	@param diff What difficulty to check for.
-	Is only applicable for files such as `.json` (FNF Legacy), `.osu`, and `.qua`
-	(not in this function however).
 
 	@return The result of the file check.
 	*/
-	public function exists(path:String, ?diff:String):Bool return FileSystem.exists(path);
+	public function exists(path:String):Bool return Assets.exists(path);
 }
 
 #else
@@ -87,10 +85,10 @@ class BaseParser {
 	public function new() {}
 
 	public function load(path:String, ?diff:String):Chart {
-		return Song.dummyData();
+		return Chart.dummyData();
 	}
 
-	public function exists(path:String, ?diff:String):Bool return false;
+	public function exists(path:String):Bool return false;
 }
 
 #end

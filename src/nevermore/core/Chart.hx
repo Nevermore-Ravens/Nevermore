@@ -23,10 +23,76 @@ A universal chart format that contains notes, timing points, scroll velocities, 
 @:publicFields
 class Chart {
 	/**
+	The parser instance that's used to parse chart files.
+	Override this via `parser = new CustomParser();`,
+	if you're using your own parser.
+	*/
+	static var parser:ChartParser = new ChartParser();
+
+	/**
+	Loads a chart via a given path and difficulty.
+	Meant to be used with files like FNF, `.sm` or `.ssc`, which have multiple difficulties in one.
+	@param file The file to load.
+	@param difficulty The difficulty to load for this file.
+	@return The new instance of this chart file.
+	*/
+	static function load(file:String, difficulty:String):Chart {
+		var chart:Chart = parser.load(file, difficulty);
+
+		chart.clearStackedNotes();
+		chart.sortTimingPoints();
+		return chart;
+	}
+
+	/**
+	Loads a chart via a direct path.
+	Meant to be used with files like FNF (Legacy), `.osu`, or `.qua`, which have files per-difficulty.
+	Can be used as an alternative to `load()`, if the file only has one difficulty.
+	@param file The file to load.
+	@return The new instance of this chart file.
+	*/
+	static function fromFile(file:String):Chart {
+		var chart:Chart = parser.load(file);
+
+		chart.clearStackedNotes();
+		chart.sortTimingPoints();
+		return chart;
+	}
+
+	/**
+	Checks if a chart file exists via a given path.
+	@param file The path to check for.
+	@return Whether the file exists or not.
+	*/
+	static function exists(file:String):Bool {
+		return parser.exists(file);
+	}
+
+	/**
 	The song name for this chart.
-	Not the ID/internal name, but what shows up on your playfield/HUD.
+	Not the ID/internal name, but what shows up on your playfield/HUD, for example.
 	*/
 	var title:String = 'Unknown';
+
+	/**
+	The subtitle for this chart.
+	*/
+	var subtitle:String = 'Unknown';
+
+	/**
+	The genre for the song associated with this chart.
+	*/
+	var genre:String = 'Unknown';
+
+	/**
+	The artist for the song associated with this chart.
+	*/
+	var artist:String = 'Unknown';
+
+	/**
+	The file path to the music file for this chart.
+	*/
+	var music:String = '';
 
 	/**
 	The list of timing points (or "BPM Changes") for this chart.
@@ -71,6 +137,21 @@ class Chart {
 	and instead bake it directly into the notes/timing points instead.
 	*/
 	var snapRelativeToChanges:Bool = true;
+
+	/**
+	Returns a default data set of a chart file.
+	*/
+	static function dummyData():Chart {
+		return {
+			title: '',
+			timingPoints: [],
+			scrollVelocities: [],
+			notes: [],
+			speed: 1,
+			offset: 0,
+			snapRelativeToChanges: true
+		}
+	}
 
 	/**
 	Finds the amount of chords in this chart instance.  

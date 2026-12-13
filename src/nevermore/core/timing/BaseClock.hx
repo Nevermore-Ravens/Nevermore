@@ -155,7 +155,7 @@ class BaseClock {
 	Make sure to run this *after* initialzing.
 	*/
 	public function reset(?chart:Chart) {
-		chart ??= Song.dummyData();
+		chart ??= Chart.dummyData();
 
 		timingMap.reset(chart.timingPoints);
 		audioTime = songTime = time = visualTime = 0.0;
