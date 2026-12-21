@@ -141,13 +141,13 @@ class Nevermore {
 	public static var initialized:Bool = false;
 
 	/**
-	The current commit that Nevermore is on.
+	The current Git commit that Nevermore is on.
 	*/
 	public static var commit(get, never):Commit;
 	static function get_commit():Commit return Git.commit;
 
 	/**
-	The current branch that Nevermore is on.
+	The current Git branch that Nevermore is on.
 	*/
 	public static var branch(get, never):String;
 	static function get_branch():String return Git.branch;
