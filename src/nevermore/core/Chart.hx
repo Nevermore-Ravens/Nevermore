@@ -31,7 +31,7 @@ class Chart {
 
 	/**
 	Loads a chart via a given path and difficulty.
-	Meant to be used with files like FNF, `.sm` or `.ssc`, which have multiple difficulties in one.
+	Meant to be used with files like FNF, Clone/Guitar Hero, `.sm`, or `.ssc`, which have multiple difficulties in one.
 	@param file The file to load.
 	@param difficulty The difficulty to load for this file.
 	@return The new instance of this chart file.
