@@ -24,9 +24,14 @@ class Constants {
 	public static var MS_PER_SEC:Int = 1000;
 
 	/**
-	The amount of time that passes until the player has to regrab a roll, in seconds.
+	The amount of time that is required for the player to regrab a roll, in seconds
+
+	ok so
+	small note
+	for some reason 250 ms goes by ***way*** quicker than it does in stepmania ???
+	could also just be me being ass at rolls
 	*/
-	public static var ROLL_REGRAB_WINDOW:Float = 0.25;
+	public static var ROLL_REGRAB_WINDOW:Float = 0.4;
 
 	/**
 	The amount of time that passes until the player has to regrab a hold, in seconds.
