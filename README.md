@@ -35,9 +35,9 @@ add(notefield);
 // load the audio and chart
 Conductor.inst = FlxG.sound.load(Assets.audio(songID + '/Inst'));
 
-// Song.load() will work if you have `moonchart` labeled as a library,
+// Chart.load() will work if you have `moonchart` labeled as a library,
 // otherwise it won't do anything and you'll have to implement your own parser
-notefield.load(Song.load('songs/' + songID + '/chart.sm', difficulty), {
+notefield.load(Chart.load('songs/' + songID + '/chart.sm', difficulty), {
 	randomizedNotes: true,
 	sustains: false
 });
