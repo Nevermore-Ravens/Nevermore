@@ -140,6 +140,14 @@ class NoteColor {
 	A list of custom lane colours that are able to be used.
 	*/
 	public static var list:Map<String, Array<Int>> = [
+		'Guitar Hero' => [
+			GREEN,
+			RED,
+			YELLOW,
+			BLUE,
+			ORANGE
+		],
+
 		'Custom' => [
 			0xFFFFFFFF,
 			0xFFFFFFFF,
