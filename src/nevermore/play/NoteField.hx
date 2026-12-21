@@ -232,7 +232,7 @@ class NoteField extends BaseField {
 			note.move(clock);
 
 			if (note.strumline.ai) {
-				input.autoplay(note.strumline, note);
+				input.autoplay(clock, note);
 			} else if (!note.missed && !note.behavior.ignore && note.late) {
 				note.missed = true;
 				noteMissed(note.strumline, note);
@@ -347,7 +347,7 @@ class NoteField extends BaseField {
 		if (strumline.ai || strumline.held[direction]) return;
 		strumline.held[direction] = true;
 
-		var note:Note = input.tap(id, direction);
+		var note:Note = input.tap(clock, id, direction);
 		if (note == null) {
 			ghostTap(strumline, direction);
 		} else {
@@ -355,7 +355,7 @@ class NoteField extends BaseField {
 		}
 
 		for (i in mirrorInputs) {
-			input.tap(i, direction);
+			input.tap(clock, i, direction);
 		}
 	}
 
@@ -382,11 +382,11 @@ class NoteField extends BaseField {
 		if (!sustain.wasHit) return;
 
 		if (releaseTimings && !sustain.isRoll) {
-			input.releaseTimings(sustain.strumline, sustain);
+			input.releaseTimings(clock, sustain);
 			return;
 		}
 
-		input.regrabTimer(sustain.strumline, sustain);
+		input.regrabTimer(clock, sustain);
 	}
 
 	override function set_cameras(list:Array<FlxCamera>) {

@@ -19,11 +19,6 @@ class FieldInput extends InputManager {
 	*/
 	var sustainInterval:Float = 0.12;
 
-	var clock(get, never):BaseClock;
-	function get_clock():BaseClock {
-		return parent.clock;
-	}
-
 	public function new(parent:NoteField, notes:FlxTypedSpriteGroup<Note>, sustains:FlxTypedSpriteGroup<Sustain>) {
 		super();
 
@@ -39,7 +34,7 @@ class FieldInput extends InputManager {
 	@param direction The key direction that was pressed.
 	@return The note that was hit.
 	*/
-	override function tap(id:Int, direction:Int):Note {
+	override function tap(clock:BaseClock, id:Int, direction:Int):Note {
 		var strumline:Strumline = null;
 		var receptor:Receptor = null;
 
@@ -61,27 +56,31 @@ class FieldInput extends InputManager {
 
 		var closestDistance:Float = Math.POSITIVE_INFINITY;
 		var note:Note = null;
-		for (i in 0 ... notes.length) {
-			var possibleNote:Note = notes.members[i];
-			if (!possibleNote.exists) continue;
 
-			// is it on the player's strumline?
-			// is it in the correct lane?
-			if (possibleNote.player != id || possibleNote.lane != direction) continue;
+		// don't wnana hit a note when we're trying to hit a roll instead
+		if (!rollHit) {
+			for (i in 0 ... notes.length) {
+				var possibleNote:Note = notes.members[i];
+				if (!possibleNote.exists) continue;
 
-			// is the note hittable in general?
-			// is it within range?
-			if (!possibleNote.behavior.hittable || !possibleNote.inRange) continue;
+				// is it on the player's strumline?
+				// is it in the correct lane?
+				if (possibleNote.player != id || possibleNote.lane != direction) continue;
 
-			// checks if the note is the closest to the playhead
-			// rather than the first available note
-			// possibility of being slightly slower
-			// but might be closer to the actual note you meant to hit
-			var distance:Float = Math.abs(possibleNote.adjustedTime - clock.time);
-			if (distance >= closestDistance) continue;
+				// is the note hittable in general?
+				// is it within range?
+				if (!possibleNote.behavior.hittable || !possibleNote.inRange) continue;
 
-			closestDistance = distance;
-			note = possibleNote;
+				// checks if the note is the closest to the playhead
+				// rather than the first available note
+				// possibility of being slightly slower
+				// but might be closer to the actual note you meant to hit
+				var distance:Float = Math.abs(possibleNote.adjustedTime - clock.time);
+				if (distance >= closestDistance) continue;
+
+				closestDistance = distance;
+				note = possibleNote;
+			}
 		}
 
 		strumline = note?.strumline ?? parent.getStrumline(id);
@@ -121,7 +120,8 @@ class FieldInput extends InputManager {
 	it's safe to assume the player dropped the sustain entirely.  
 	Otherwise, judge the sustain accordingly.
 	*/
-	override function releaseTimings(strumline:Strumline, sustain:Sustain) {
+	override function releaseTimings(clock:BaseClock, sustain:Sustain) {
+		var strumline:Strumline = sustain.strumline;
 		var receptor:Receptor = sustain.receptor;
 
 		var curHolds:Array<Sustain> = strumline.curHolds;
@@ -211,7 +211,8 @@ class FieldInput extends InputManager {
 	@param strumline The strumline connected to this sustain.
 	@param sustain The sustain to be judged.
 	*/
-	override function regrabTimer(strumline:Strumline, sustain:Sustain) {
+	override function regrabTimer(clock:BaseClock, sustain:Sustain) {
+		var strumline:Strumline = sustain.strumline;
 		var receptor:Receptor = sustain.receptor;
 		var clock:BaseClock = parent.clock;
 
@@ -233,7 +234,7 @@ class FieldInput extends InputManager {
 				curHolds.remove(sustain);
 				sustain.regrabAlpha = 0.2;
 				sustain.wasHit = false;
-				parent.sustainDropped(sustain.strumline, sustain);
+				parent.sustainDropped(strumline, sustain);
 
 				return;
 			}
@@ -285,10 +286,11 @@ class FieldInput extends InputManager {
 	@param strumline The strumline connected to the note.
 	@param note The note to be played.
 	*/
-	override function autoplay(strumline:Strumline, note:Note) {
+	override function autoplay(clock:BaseClock, note:Note) {
 		if (!note.behavior.normalized || note.adjustedTime - clock.time > 0) return;
 
-		var receptor:Receptor = strumline.members[note.lane];
+		var strumline:Strumline = note.strumline;
+		var receptor:Receptor = note.receptor;
 
 		note.kill();
 		note.judgement = Judgement.current[1]; // force it to `Perfect` ratings for botplay

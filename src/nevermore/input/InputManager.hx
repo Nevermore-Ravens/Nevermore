@@ -9,6 +9,7 @@ import lime.system.System;
 import nevermore.play.Note;
 import nevermore.play.Sustain;
 import nevermore.play.Strumline;
+import nevermore.core.timing.BaseClock;
 
 enum InputPreference {
 	ALL;
@@ -113,10 +114,10 @@ class InputManager {
 		onRelease.dispatch(-1, direction);
 	}
 
-	public function tap(id:Int, direction:Int):Note {return null;}
-	public function releaseTimings(strumline:Strumline, sustain:Sustain) {}
-	public function regrabTimer(strumline:Strumline, sustain:Sustain) {}
-	public function autoplay(strumline:Strumline, note:Note) {}
+	public function tap(clock:BaseClock, id:Int, direction:Int):Note {return null;}
+	public function releaseTimings(clock:BaseClock, sustain:Sustain) {}
+	public function regrabTimer(clock:BaseClock, sustain:Sustain) {}
+	public function autoplay(clock:BaseClock, note:Note) {}
 }
 
 class CustomGamepad {
