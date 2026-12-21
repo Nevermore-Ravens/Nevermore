@@ -12,6 +12,7 @@ enum abstract QuantType(String) from String to String {
 }
 
 enum abstract ColorType(String) from String to String {
+	var GUITAR_HERO = 'Guitar Hero';
 	var CUSTOM = 'Custom';
 }
 
@@ -25,7 +26,7 @@ class NoteColor {
 	public static final YELLOW:Color = 0xFFFFFF00;
 	public static final MAGENTA:Color = 0xFFFF00C8;
 	public static final PINK:Color = 0xFFFF7FFF;
-	public static final ORANGE:Color = 0xFFFF6A00;
+	public static final ORANGE:Color = 0xFFFF6900;
 	public static final TEAL:Color = 0xFF00FFFF;
 	public static final GREEN:Color = 0xFF00FF00;
 	public static final GREEN_CYAN:Color = 0xFF3FFFBF;
