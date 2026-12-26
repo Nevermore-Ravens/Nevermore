@@ -61,6 +61,7 @@ class Chart {
 
 	/**
 	Checks if a chart file exists via a given path.
+	Only useful if you support multiple chart formats.
 	@param file The path to check for.
 	@return Whether the file exists or not.
 	*/
